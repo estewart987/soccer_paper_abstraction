@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medcurio-abstraction"
+version = "0.1.0"
+description = "Evidence-grounded publication profile abstraction from scientific PDFs"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "litellm>=1.77,<2",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "pymupdf>=1.26,<2",
+  "pillow>=11,<13",
+  "pytesseract>=0.3.13,<1",
+  "pandas>=2.3,<4",
+  "openpyxl>=3.1,<4",
+  "python-dateutil>=2.9,<3",
+  "rapidfuzz>=3.13,<4",
+  "json-repair>=0.52,<1",
+  "tenacity>=9,<10",
+  "typer>=0.16,<1",
+  "rich>=14,<15",
+]
+
+[project.scripts]
+medcurio-extract = "medcurio_abstraction.cli:app"
+medcurio-abstract = "medcurio_abstraction.abstraction_cli:app"
+medcurio-validate = "medcurio_abstraction.validation_cli:app"
+medcurio-compile = "medcurio_abstraction.compilation_cli:app"
+medcurio-batch = "medcurio_abstraction.batch_cli:app"
+
+[dependency-groups]
+dev = [
+  "complexipy>=9,<10",
+  "pytest>=8.4,<10",
+  "pytest-cov>=6.2,<8",
+  "ruff>=0.12,<1",
+  "mypy>=1.17,<2",
+]
+
+[tool.complexipy]
+max-complexity-allowed = 10
+paths = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medcurio_abstraction"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
